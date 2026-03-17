@@ -1,0 +1,139 @@
+version: "1.0"
+workflow:
+  name: "End-to-End QA Automation Workflow"
+  description: "7-step automated QA workflow using Playwright and agents"
+  
+  steps:
+    - step: 1
+      name: "Read User Story"
+      agent: "manual"
+      description: "Extract requirements and acceptance criteria from Azure DevOps"
+      inputs:
+        - ado_url: "required"
+          description: "Azure DevOps user story URL"
+      outputs:
+        - summary: "User story summary"
+        - acceptance_criteria: "List of acceptance criteria"
+        - test_scope: "Testing scope and key features"
+      timeout: "5 minutes"
+    
+    - step: 2
+      name: "Create Test Plan"
+      agent: "playwright-test-planner"
+      description: "Generate comprehensive test plan covering all acceptance criteria"
+      inputs:
+        - application_url: "from_step_1"
+        - test_credentials: "from_step_1"
+        - acceptance_criteria: "from_step_1"
+      outputs:
+        - test_plan_file: "specs/{feature}-test-plan.md"
+        - test_scenarios: "21+ scenarios organized by priority"
+      timeout: "15 minutes"
+    
+    - step: 3
+      name: "Perform Exploratory Testing"
+      agent: "manual_with_playwright_tools"
+      description: "Execute manual test scenarios using Playwright browser tools"
+      inputs:
+        - test_plan: "from_step_2"
+        - application_url: "from_step_1"
+      outputs:
+        - test_results: "test-results/STEP3-EXPLORATORY-TEST-EXECUTION-REPORT.md"
+        - screenshots: "Evidence images"
+        - bugs_found: "List of issues"
+      timeout: "30 minutes"
+    
+    - step: 4
+      name: "Generate Automation Scripts"
+      agent: "playwright-test-generator"
+      description: "Create automated test scripts using Playwright and TypeScript"
+      inputs:
+        - test_plan: "from_step_2"
+        - exploratory_results: "from_step_3"
+        - stable_selectors: "from_step_3"
+      outputs:
+        - test_scripts: "tests/{feature}/"
+        - fixtures: "Test data and configuration"
+        - helpers: "Reusable page object methods"
+      timeout: "20 minutes"
+    
+    - step: 5
+      name: "Execute and Heal Tests"
+      agent: "playwright-test-healer"
+      description: "Run tests and automatically heal failures"
+      inputs:
+        - test_scripts: "from_step_4"
+        - application_url: "from_step_1"
+      outputs:
+        - execution_results: "Pass/Fail metrics"
+        - healed_scripts: "Updated test files"
+        - healing_report: "test-results/STEP5-EXECUTE-AND-HEAL-TESTS-PROGRESS.md"
+      timeout: "45 minutes"
+      retry_config:
+        max_attempts: 3
+        strategy: "heal_on_failure"
+    
+    - step: 6
+      name: "Create Test Report"
+      agent: "manual"
+      description: "Compile comprehensive test execution report"
+      inputs:
+        - manual_results: "from_step_3"
+        - automation_results: "from_step_5"
+        - test_plan: "from_step_2"
+      outputs:
+        - test_report: "test-results/{feature}-TEST-REPORT.md"
+        - coverage_analysis: "Acceptance criteria coverage"
+        - defects_log: "List of identified bugs"
+      timeout: "15 minutes"
+    
+    - step: 7
+      name: "Commit to Git"
+      agent: "manual"
+      description: "Commit all test artifacts to Git repository"
+      inputs:
+        - all_artifacts: "Generated from steps 1-6"
+        - git_url: "required"
+        - branch: "optional"
+      outputs:
+        - commit_hash: "Git commit identifier"
+        - verification_url: "GitHub repository URL"
+      timeout: "10 minutes"
+    
+    - step: 8
+      name: "Push to GitHub"
+      agent: "manual"
+      description: "Push committed changes to remote repository"
+      inputs:
+        - commit_hash: "from_step_7"
+        - git_url: "required"
+      outputs:
+        - push_status: "Success/Failure"
+        - remote_url: "GitHub repository link"
+      timeout: "10 minutes"
+
+parameters:
+  feature_name: "required"
+  description: "Feature being tested"
+  team: "optional"
+  sprint: "optional"
+  priority: "optional"
+  
+environment:
+  browser: "chromium"
+  headless: true
+  timeout_ms: 30000
+  retry_count: 2
+
+templates:
+  - name: "login_feature"
+    path: "workflows/template-login.yml"
+    use_case: "Authentication and login testing"
+  
+  - name: "checkout_workflow"
+    path: "workflows/template-checkout.yml"
+    use_case: "E-commerce purchase flow testing"
+  
+  - name: "registration"
+    path: "workflows/template-registration.yml"
+    use_case: "User account creation and onboarding"

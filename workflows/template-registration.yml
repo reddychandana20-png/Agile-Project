@@ -1,0 +1,250 @@
+workflow_template: "registration_workflow_testing"
+feature_name: "User Registration & Onboarding"
+description: "Complete testing for account creation and onboarding flow"
+
+test_scope:
+  - Registration form validation
+  - Email verification
+  - Password requirements
+  - Duplicate account prevention
+  - Terms and conditions acceptance
+  - Account creation confirmation
+  - Email notifications
+  - Profile completion
+  - Error handling
+  - Account type selection
+
+test_categories:
+  form_validation:
+    - Required field validation
+    - Email format validation
+    - Password strength requirements
+    - Password confirmation matching
+    - Special character support
+    - Field length validation
+    - Trimming whitespace
+  
+  email_verification:
+    - Verification email sent
+    - Verification link validity
+    - Email resend functionality
+    - Expired verification links
+    - Email domain validation
+  
+  password_requirements:
+    - Minimum length (8+ chars)
+    - Uppercase letter requirement
+    - Lowercase letter requirement
+    - Number requirement
+    - Special character requirement
+    - Password confirmation match
+  
+  account_creation:
+    - Duplicate email prevention
+    - Unique username validation
+    - Account type selection
+    - Role assignment
+    - Account activation
+    - Default settings application
+  
+  profile_completion:
+    - First/Last name capture
+    - Date of birth (if applicable)
+    - Grade/Level selection
+    - School/Organization
+    - Privacy settings
+  
+  communication:
+    - Confirmation email sent
+    - Welcome email content
+    - Marketing preferences
+    - Notification settings
+
+test_data_requirements:
+  valid_emails: 5+
+  invalid_emails: 8+
+  password_variations: 10+
+  account_types: 3+
+  edge_cases: 5+
+
+acceptance_criteria_coverage:
+  target: 75%
+  minimum: 70%
+
+expected_metrics:
+  test_scenarios: 25+
+  acceptance_criteria_coverage: 75%+
+  validation_tests: 8+
+  email_tests: 4+
+  pass_rate_target: 85%+
+  max_execution_time: "8 minutes"
+
+file_structure:
+  test_plan: "specs/registration-test-plan.md"
+  test_scripts: "tests/registration/"
+  test_report: "test-results/registration-TEST-REPORT.md"
+  fixtures: "tests/registration/registration.fixtures.ts"
+  helpers: "tests/registration/registration.helpers.ts"
+  main_spec: "tests/registration/registration.spec.ts"
+
+test_data:
+  valid_emails:
+    - "newuser@ixl.com"
+    - "test.user@ixl.com"
+    - "user+tag@ixl.com"
+    - "123@ixl.com"
+    - "user_name@ixl.com"
+  
+  invalid_emails:
+    - "invalid-email"
+    - "@ixl.com"
+    - "user@"
+    - "user @ixl.com"
+    - "user..name@ixl.com"
+    - "user@domain"
+    - ""
+    - "user@.com"
+  
+  valid_passwords:
+    - "SecurePass123!"
+    - "MyPassword456@"
+    - "TestPass789#"
+    - "Correct123Horse"
+    - "IxlTest2024$"
+  
+  invalid_passwords:
+    - "pass"                          # Too short
+    - "password123"                   # No uppercase
+    - "PASSWORD123"                   # No lowercase
+    - "Password"                      # No number
+    - "password"                      # No uppercase or number
+    - "Pass"                          # Too short
+  
+  account_types:
+    - type: "student"
+      fields: ["first_name", "last_name", "grade", "email", "password"]
+      default_role: "student"
+    - type: "teacher"
+      fields: ["first_name", "last_name", "school", "email", "password"]
+      default_role: "teacher"
+    - type: "parent"
+      fields: ["first_name", "last_name", "email", "password", "student_email"]
+      default_role: "parent"
+  
+  edge_cases:
+    - name: "Very long first name"
+      first_name: "VeryVeryVeryVeryVeryVeryVeryLongName"
+      should_accept: true
+    - name: "Special characters in name"
+      first_name: "José"
+      should_accept: true
+    - name: "Numbers in password"
+      password: "Pass123456!"
+      should_accept: true
+    - name: "Email with subdomain"
+      email: "user@mail.ixl.com"
+      should_accept: true
+    - name: "Whitespace in email"
+      email: " user@ixl.com "
+      expected_behavior: "trimmed"
+
+security_tests:
+  - SQL injection in name fields
+  - XSS in profile fields
+  - CSRF token validation
+  - Password encryption
+  - Email verification token security
+  - Account enumeration prevention
+  - Brute force protection
+
+validation_rules:
+  email:
+    format: "RFC 5322 compliant"
+    unique: true
+    case_insensitive: true
+    max_length: 255
+  
+  password:
+    min_length: 8
+    uppercase_required: true
+    lowercase_required: true
+    number_required: true
+    special_char_required: false
+    common_password_check: true
+  
+  name_fields:
+    min_length: 2
+    max_length: 50
+    special_chars_allowed: true
+    unicode_supported: true
+
+performance_targets:
+  form_load: "< 2 seconds"
+  form_validation: "< 100ms"
+  account_creation: "< 3 seconds"
+  email_sending: "< 5 seconds"
+  verification: "< 2 seconds"
+
+email_tests:
+  confirmation_email:
+    - Email received within 1 minute
+    - Contains account confirmation
+    - Contains email verification link
+    - Link expires after 24 hours
+  
+  verification_email:
+    - Email received within 1 minute
+    - Contains verification code/link
+    - Link valid for email confirmation
+    - One-time use enforcement
+  
+  welcome_email:
+    - Sent after verification
+    - Contains account details
+    - Contains getting started guide
+    - Contains support contact info
+
+success_criteria:
+  manual_pass_rate: "100%"
+  automation_pass_rate: "80%+"
+  coverage_percentage: "75%+"
+  validation_accuracy: "100%"
+  email_delivery_rate: "99%+"
+  critical_issues: "0"
+
+happy_path:
+  - Load registration form
+  - Enter valid email
+  - Enter strong password
+  - Confirm password
+  - Select account type
+  - Agree to terms
+  - Submit form
+  - Receive confirmation
+  - Verify email
+  - Complete profile
+  - Login with new account
+
+error_scenarios:
+  invalid_email: "Show email format error"
+  duplicate_email: "Show account exists error"
+  weak_password: "Show password requirements"
+  password_mismatch: "Show password confirmation error"
+  terms_not_accepted: "Show terms acceptance error"
+  network_error: "Show retry option"
+
+accessibility_requirements:
+  - Form labels associated with inputs
+  - Error messages accessible
+  - Password visibility toggle
+  - Keyboard navigation support
+  - Screen reader compatibility
+  - Color contrast compliance
+
+next_steps:
+  - Implement email verification
+  - Add reCAPTCHA for bot prevention
+  - Implement 2FA setup
+  - Add profile picture upload
+  - Social login integration
+  - Onboarding tutorial

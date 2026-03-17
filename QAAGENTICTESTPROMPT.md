@@ -216,7 +216,7 @@ https://github.com/reddychandana20-png/Agile-Project.git
 Prompt:
 Now I need to commit all the test artifacts to the Git repository using the GitHub MCP server.
 
-Git Repository URL: https://github.com/ravikaanth/AgentE2EQAWorkflow-Playwright.git
+Git Repository URL: https://github.com/reddychandana20-png/Agile-Project.git
 
 Please perform the following Git operations:
 
