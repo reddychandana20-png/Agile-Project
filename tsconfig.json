@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "types": [
+      "node"
+    ],
+    "sourceMap": true,
+    "strict": true,
+    "baseUrl": "./src/test",
+    "paths": {
+      "@pages/*": [
+        "pages/*"
+      ],
+      "@steps/*": [
+        "steps/*"
+      ],
+      "@hooks/*": [
+        "hooks/*"
+      ],
+      "@support/*": [
+        "support/*"
+      ]
+    },
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}

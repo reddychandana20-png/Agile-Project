@@ -1,0 +1,455 @@
+{
+  "environment": "QA",
+  "testDataVersion": "1.0.0",
+  "lastUpdated": "2024-03-17",
+  "description": "Test data for User Story 3: Student Login to Access Learning Portal",
+
+  "validCredentials": [
+    {
+      "id": "valid_001",
+      "username": "Nityesh26",
+      "password": "Rubyreddy@20",
+      "firstName": "Nityesh",
+      "lastName": "Reddy",
+      "email": "nityesh.reddy@university.edu",
+      "expectedDashboardName": "Nityesh",
+      "accountStatus": "ACTIVE",
+      "tags": ["smoke", "positive", "prod-like"],
+      "description": "Standard active student account"
+    },
+    {
+      "id": "valid_002",
+      "username": "TestUser01",
+      "password": "Test@123",
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test.user@university.edu",
+      "expectedDashboardName": "TestUser",
+      "accountStatus": "ACTIVE",
+      "tags": ["positive", "functional"],
+      "description": "Test account with numeric suffix"
+    },
+    {
+      "id": "valid_003",
+      "username": "STU12345",
+      "password": "SecurePass@123",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@university.edu",
+      "expectedDashboardName": "John",
+      "accountStatus": "ACTIVE",
+      "tags": ["positive", "functional"],
+      "description": "Student with numeric ID format"
+    }
+  ],
+
+  "invalidCredentials": [
+    {
+      "id": "invalid_001",
+      "username": "Nityesh26",
+      "password": "WrongPassword@123",
+      "expectedError": "Your username or password is incorrect",
+      "tags": ["negative", "critical"],
+      "description": "Valid username with wrong password"
+    },
+    {
+      "id": "invalid_002",
+      "username": "NonExistentUser999",
+      "password": "AnyPassword@123",
+      "expectedError": "Your username or password is incorrect",
+      "tags": ["negative", "security"],
+      "description": "Non-existent username - should use generic error"
+    },
+    {
+      "id": "invalid_003",
+      "username": "TestUser02",
+      "password": "IncorrectPass@123",
+      "expectedError": "Your username or password is incorrect",
+      "tags": ["negative", "critical"],
+      "accountLockoutTest": true,
+      "description": "Account for lockout testing (3 failed attempts)"
+    },
+    {
+      "id": "invalid_004",
+      "username": "",
+      "password": "ValidPassword@123",
+      "expectedError": "Username is required",
+      "tags": ["negative", "validation"],
+      "description": "Empty username field"
+    },
+    {
+      "id": "invalid_005",
+      "username": "TestUser",
+      "password": "",
+      "expectedError": "Password is required",
+      "tags": ["negative", "validation"],
+      "description": "Empty password field"
+    }
+  ],
+
+  "securityTestData": [
+    {
+      "id": "security_001",
+      "type": "SQL_INJECTION",
+      "payload": "' OR '1'='1",
+      "field": "username",
+      "description": "Classic SQL injection - single quote OR attack",
+      "expectedBehavior": "Login fails with generic error",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_002",
+      "type": "SQL_INJECTION",
+      "payload": "' UNION SELECT * FROM users --",
+      "field": "username",
+      "description": "Union-based SQL injection",
+      "expectedBehavior": "Login fails - input parameterized",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_003",
+      "type": "SQL_INJECTION",
+      "payload": "admin' --",
+      "field": "username",
+      "description": "Comment-based SQL injection",
+      "expectedBehavior": "Login fails safely",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_004",
+      "type": "XSS",
+      "payload": "<script>alert('XSS')</script>",
+      "field": "username",
+      "description": "Script tag injection",
+      "expectedBehavior": "No alert - script escaped",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_005",
+      "type": "XSS",
+      "payload": "\" onmouseover=\"alert('XSS')\"",
+      "field": "username",
+      "description": "Event handler injection",
+      "expectedBehavior": "Handler not executed - escaped",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_006",
+      "type": "XSS",
+      "payload": "<img src=x onerror=alert('XSS')>",
+      "field": "password",
+      "description": "Image tag injection",
+      "expectedBehavior": "No execution - sanitized",
+      "tags": ["security", "critical"]
+    },
+    {
+      "id": "security_007",
+      "type": "COMMAND_INJECTION",
+      "payload": "test; rm -rf /",
+      "field": "username",
+      "description": "Command injection attempt",
+      "expectedBehavior": "Login fails - no command execution",
+      "tags": ["security", "critical"]
+    }
+  ],
+
+  "edgeCaseData": [
+    {
+      "id": "edge_001",
+      "username": "  Nityesh26  ",
+      "password": "Rubyreddy@20",
+      "description": "Username with leading/trailing spaces",
+      "expectedBehavior": "Spaces trimmed OR validation error",
+      "tags": ["edge-case"],
+      "testType": "Input trimming"
+    },
+    {
+      "id": "edge_002",
+      "username": "Nityesh26",
+      "password": "  Rubyreddy@20  ",
+      "description": "Password with leading/trailing spaces",
+      "expectedBehavior": "Spaces NOT trimmed (password is sensitive)",
+      "tags": ["edge-case"],
+      "testType": "Password handling"
+    },
+    {
+      "id": "edge_003",
+      "username": "nityesh26",
+      "password": "Rubyreddy@20",
+      "description": "Username in lowercase (registered as mixed case)",
+      "expectedBehavior": "Case sensitivity behavior per requirements",
+      "tags": ["edge-case"],
+      "testType": "Case sensitivity"
+    },
+    {
+      "id": "edge_004",
+      "username": "Nityesh26",
+      "password": "rubyreddy@20",
+      "description": "Password in lowercase (registered as mixed case)",
+      "expectedBehavior": "Login fails - passwords always case-sensitive",
+      "tags": ["edge-case"],
+      "testType": "Case sensitivity"
+    },
+    {
+      "id": "edge_005",
+      "username": "TestUser",
+      "password": "Pässwörd@2024!#$%",
+      "description": "Password with special characters and Unicode",
+      "expectedBehavior": "Special characters properly handled",
+      "tags": ["edge-case"],
+      "testType": "Special character support"
+    },
+    {
+      "id": "edge_006",
+      "username": "a".repeat(1000),
+      "password": "ValidPassword@123",
+      "description": "Very long username (1000+ characters)",
+      "expectedBehavior": "Graceful rejection or validation error",
+      "tags": ["edge-case"],
+      "testType": "Input length limit"
+    }
+  ],
+
+  "passwordComplexityData": [
+    {
+      "id": "pwd_001",
+      "username": "TestUser",
+      "password": "Password@2024",
+      "description": "Standard password - letters, numbers, special char",
+      "tags": ["password-test"],
+      "meets_policy": true
+    },
+    {
+      "id": "pwd_002",
+      "username": "TestUser",
+      "password": "VeryLongPassword@2024#Secure",
+      "description": "Long password 27 characters",
+      "tags": ["password-test"],
+      "meets_policy": true
+    },
+    {
+      "id": "pwd_003",
+      "username": "TestUser",
+      "password": "Test@#$%&01",
+      "description": "Password with multiple special characters",
+      "tags": ["password-test"],
+      "meets_policy": true
+    }
+  ],
+
+  "accountStatusData": [
+    {
+      "id": "status_001",
+      "username": "ActiveUser",
+      "password": "ValidPass@123",
+      "accountStatus": "ACTIVE",
+      "expectedResult": "Login successful",
+      "tags": ["account-status"]
+    },
+    {
+      "id": "status_002",
+      "username": "LockedUser",
+      "password": "ValidPass@123",
+      "accountStatus": "LOCKED",
+      "expectedError": "This account is locked. Try again in 30 minutes.",
+      "tags": ["account-status"]
+    },
+    {
+      "id": "status_003",
+      "username": "ExpiredUser",
+      "password": "ValidPass@123",
+      "accountStatus": "EXPIRED",
+      "expectedError": "This account has expired. Please contact administrator.",
+      "tags": ["account-status"]
+    },
+    {
+      "id": "status_004",
+      "username": "InactiveUser",
+      "password": "ValidPass@123",
+      "accountStatus": "INACTIVE",
+      "expectedError": "This account is inactive.",
+      "tags": ["account-status"]
+    }
+  ],
+
+  "crossBrowserData": {
+    "browsers": [
+      {
+        "name": "Chrome",
+        "version": "latest",
+        "platform": "Windows 10",
+        "headless": true
+      },
+      {
+        "name": "Firefox",
+        "version": "latest",
+        "platform": "Windows 10",
+        "headless": true
+      },
+      {
+        "name": "Safari",
+        "version": "latest",
+        "platform": "macOS 14",
+        "headless": false
+      },
+      {
+        "name": "Edge",
+        "version": "latest",
+        "platform": "Windows 11",
+        "headless": true
+      }
+    ]
+  },
+
+  "deviceData": {
+    "mobileDevices": [
+      {
+        "name": "iPhone 12",
+        "width": 390,
+        "height": 844,
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)"
+      },
+      {
+        "name": "iPhone SE",
+        "width": 375,
+        "height": 667,
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)"
+      },
+      {
+        "name": "Samsung Galaxy S21",
+        "width": 360,
+        "height": 800,
+        "userAgent": "Mozilla/5.0 (Linux; Android 11)"
+      }
+    ],
+    "tablets": [
+      {
+        "name": "iPad Pro 11",
+        "width": 834,
+        "height": 1194,
+        "userAgent": "Mozilla/5.0 (iPad; CPU OS 15_0 like Mac OS X)"
+      },
+      {
+        "name": "iPad Air",
+        "width": 768,
+        "height": 1024,
+        "userAgent": "Mozilla/5.0 (iPad; CPU OS 15_0 like Mac OS X)"
+      }
+    ],
+    "desktop": [
+      {
+        "name": "Desktop 1080p",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "Desktop 1440p",
+        "width": 2560,
+        "height": 1440
+      }
+    ]
+  },
+
+  "networkConditions": [
+    {
+      "name": "Fast 4G",
+      "download": "12 Mbps",
+      "upload": "3 Mbps",
+      "latency": "20 ms"
+    },
+    {
+      "name": "Slow 3G",
+      "download": "400 Kbps",
+      "upload": "400 Kbps",
+      "latency": "100 ms"
+    },
+    {
+      "name": "WiFi (Good)",
+      "download": "50 Mbps",
+      "upload": "20 Mbps",
+      "latency": "2 ms"
+    },
+    {
+      "name": "Offline",
+      "download": "0 Kbps",
+      "upload": "0 Kbps",
+      "latency": "0 ms",
+      "offline": true
+    }
+  ],
+
+  "performanceData": {
+    "targetPageLoadTime": "2000ms",
+    "targetSignInResponseTime": "5000ms",
+    "targetConcurrentUsers": 100,
+    "loadTestDuration": "10 minutes"
+  },
+
+  "testMapping": {
+    "TC-001": {
+      "testCaseId": "TC-001",
+      "testName": "Successful Login with Valid Credentials",
+      "testData": "valid_001",
+      "expectedPass": true
+    },
+    "TC-002": {
+      "testCaseId": "TC-002",
+      "testName": "Login Failure - Incorrect Password",
+      "testData": "invalid_001",
+      "expectedPass": false
+    },
+    "TC-003": {
+      "testCaseId": "TC-003",
+      "testName": "Account Lockout after 3 Failed Attempts",
+      "testData": "invalid_003",
+      "expectedPass": false,
+      "requiresSpecialSetup": true
+    },
+    "TC-004": {
+      "testCaseId": "TC-004",
+      "testName": "Empty Username Validation",
+      "testData": "invalid_004",
+      "expectedPass": false
+    },
+    "TC-005": {
+      "testCaseId": "TC-005",
+      "testName": "Empty Password Validation",
+      "testData": "invalid_005",
+      "expectedPass": false
+    },
+    "TC-006": {
+      "testCaseId": "TC-006",
+      "testName": "SQL Injection Prevention",
+      "testData": ["security_001", "security_002", "security_003"],
+      "expectedPass": false
+    },
+    "TC-007": {
+      "testCaseId": "TC-007",
+      "testName": "XSS Prevention",
+      "testData": ["security_004", "security_005", "security_006"],
+      "expectedPass": false
+    },
+    "TC-008": {
+      "testCaseId": "TC-008",
+      "testName": "Session Timeout",
+      "testData": "valid_001",
+      "expectedPass": true,
+      "requiresSpecialSetup": true,
+      "duration": "30 minutes"
+    },
+    "TC-009": {
+      "testCaseId": "TC-009",
+      "testName": "Mobile Responsive Design",
+      "testData": "valid_001",
+      "devices": ["iPhone 12", "Samsung Galaxy S21"],
+      "expectedPass": true
+    },
+    "TC-010": {
+      "testCaseId": "TC-010",
+      "testName": "Cross-Browser Compatibility",
+      "testData": "valid_001",
+      "browsers": ["Chrome", "Firefox", "Safari", "Edge"],
+      "expectedPass": true
+    }
+  }
+}

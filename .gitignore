@@ -1,0 +1,16 @@
+
+# Secrets and sensitive files
+.env
+.env.local
+.env.*.local
+.vscode/settings.json
+scripts/test-ado-api.ps1
+scripts/create-test-cases-ado*.ps1
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

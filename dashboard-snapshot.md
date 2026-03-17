@@ -1,0 +1,376 @@
+- generic [active] [ref=e1]:
+  - link "SKIP TO CONTENT" [ref=e2] [cursor=pointer]:
+    - /url: "#maincontent"
+  - generic [ref=e8]:
+    - banner [ref=e10] [cursor=pointer]: IXL Learning
+    - navigation [ref=e11]:
+      - list [ref=e12]:
+        - listitem [ref=e13]:
+          - link "My IXL" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard
+        - listitem [ref=e15]:
+          - link "Learning" [ref=e16] [cursor=pointer]:
+            - /url: /recommendations
+          - navigation:
+            - list:
+              - generic:
+                - listitem:
+                  - generic:
+                    - link "Math":
+                      - /url: /math
+                      - generic: Math
+                  - generic:
+                    - list:
+                      - listitem:
+                        - link "Skills":
+                          - /url: /math
+                      - listitem:
+                        - link "Lessons":
+                          - /url: /math/lessons
+                      - listitem:
+                        - link "Videos":
+                          - /url: /math/videos
+                      - listitem:
+                        - link "Games":
+                          - /url: /math/games
+                    - list:
+                      - listitem:
+                        - link "Fluency Zone New!":
+                          - /url: /math/fluency-zone
+                          - text: Fluency Zone
+                          - generic: New!
+                - listitem:
+                  - generic:
+                    - link "Language arts":
+                      - /url: /ela
+                      - generic: Language arts
+                  - generic:
+                    - list:
+                      - listitem:
+                        - link "Skills":
+                          - /url: /ela
+                      - listitem:
+                        - link "Videos":
+                          - /url: /ela/videos
+                      - listitem:
+                        - link "Games":
+                          - /url: /ela/games
+                - listitem:
+                  - generic:
+                    - link "Science":
+                      - /url: /science
+                      - generic: Science
+                - listitem:
+                  - generic:
+                    - link "Social studies":
+                      - /url: /social-studies
+                      - generic: Social studies
+                - listitem:
+                  - generic:
+                    - link "Spanish":
+                      - /url: /spanish
+                      - generic: Spanish
+              - generic:
+                - listitem:
+                  - generic:
+                    - link "Recommendations":
+                      - /url: /recommendations
+                      - generic: Recommendations
+                  - generic:
+                    - list:
+                      - listitem:
+                        - link "Recommendations wall":
+                          - /url: /recommendations
+              - generic:
+                - listitem:
+                  - generic:
+                    - link "Skill plans":
+                      - /url: /skill-plans
+                      - generic: Skill plans
+                  - generic:
+                    - list:
+                      - listitem:
+                        - link "IXL plans":
+                          - /url: /skill-plans#spotlight-skill-plans
+                    - list:
+                      - listitem:
+                        - link "Florida state standards":
+                          - /url: /skill-plans#standards-skill-plans
+                    - list:
+                      - listitem:
+                        - link "Textbooks":
+                          - /url: /skill-plans#textbook-skill-plans
+                    - list:
+                      - listitem:
+                        - link "Test prep":
+                          - /url: /skill-plans#test-preparation-skill-plans
+              - generic:
+                - listitem:
+                  - generic:
+                    - link "Awards":
+                      - /url: /awards
+                      - generic: Awards
+                  - generic:
+                    - list:
+                      - listitem:
+                        - link "Math awards":
+                          - /url: /awards/math
+                    - list:
+                      - listitem:
+                        - link "Language arts awards":
+                          - /url: /awards/ela
+                    - list:
+                      - listitem:
+                        - link "Certificates center":
+                          - /url: /awards/certificates
+        - listitem [ref=e17]:
+          - link "Diagnostic" [ref=e18] [cursor=pointer]:
+            - /url: /diagnostic/student-stats
+        - listitem [ref=e19]:
+          - link "Analytics" [ref=e20] [cursor=pointer]:
+            - /url: /analytics/child-summary
+    - generic [ref=e21]:
+      - button "Close search bar" [ref=e24] [cursor=pointer]:
+        - img "Close search bar" [ref=e26]
+      - button "Drag award here Nityesh Reddy" [ref=e27] [cursor=pointer]:
+        - img "Drag award here" [ref=e29]
+        - generic [ref=e30]: Nityesh Reddy
+    - navigation
+  - main [ref=e31]:
+    - article [ref=e32]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - img "student avatar" [ref=e36]
+          - heading "Hi Nityesh Reddy, Good afternoon!" [level=2] [ref=e37]
+        - article [ref=e38]:
+          - heading "What should I work on?" [level=3] [ref=e39]:
+            - generic [ref=e41]: What should I work on?
+          - generic [ref=e42]:
+            - generic [ref=e43]:
+              - generic [ref=e44]:
+                - button "Star icon From your parent" [ref=e45]:
+                  - img "Star icon" [ref=e46]
+                  - generic [ref=e47]: From your parent
+                - button "Rewind icon Recent skills" [ref=e48] [cursor=pointer]:
+                  - img "Rewind icon" [ref=e49]
+                  - generic [ref=e50]: Recent skills
+                - button "Directions icon Recommendations" [ref=e51] [cursor=pointer]:
+                  - img "Directions icon" [ref=e52]
+                  - generic [ref=e53]: Recommendations
+              - generic [ref=e55]:
+                - group [ref=e56]:
+                  - generic [ref=e57]:
+                    - generic [ref=e58]: Focus on
+                    - button "Show only math skills." [ref=e63] [cursor=pointer]
+                  - generic [ref=e64]:
+                    - generic [ref=e65]: Goal for completion
+                    - generic [ref=e66]:
+                      - button [ref=e69] [cursor=pointer]
+                      - button [disabled] [ref=e72]
+                - generic [ref=e73]:
+                  - generic [ref=e74]:
+                    - button "Completed (0 mastered skills)" [ref=e75] [cursor=pointer]:
+                      - generic [ref=e76]:
+                        - generic [ref=e77]: Completed
+                        - generic [ref=e79]: (0 mastered skills)
+                    - generic [ref=e82]: Keep practicing! Your completed skills will show up here.
+                  - list [ref=e83]:
+                    - generic [ref=e84] [cursor=pointer]:
+                      - generic [ref=e88]:
+                        - link "Identify a half, a third, and a fourth PZGSecond grade, LL.11" [ref=e90]:
+                          - /url: /math/grade-2/identify-a-half-a-third-and-a-fourth
+                          - text: Identify a half, a third, and a fourth
+                        - generic [ref=e92]: PZGSecond grade, LL.11
+                      - button "Show only math skills." [ref=e97]
+            - generic [ref=e100]:
+              - heading "Keep your levels up to date!" [level=3] [ref=e103]
+              - generic [ref=e105]:
+                - paragraph [ref=e106]: The Diagnostic shows you what you know and what to work on next.
+                - link "diagnostic plan See your action plan" [ref=e107] [cursor=pointer]:
+                  - /url: /diagnostic/diagnostic-report?userId=151185325&subjects=%5B%22ELA%22,%22MATH%22%5D
+                  - img "diagnostic plan" [ref=e108]
+                  - generic [ref=e109]: See your action plan
+                  - img [ref=e111]
+              - link "Step into the arena" [ref=e114] [cursor=pointer]:
+                - /url: /diagnostic/arena
+                - generic [ref=e115]: Step into the arena
+                - img [ref=e117]
+        - generic [ref=e120]:
+          - generic [ref=e121]:
+            - generic [ref=e122]:
+              - heading "Popular right now for" [level=2] [ref=e123]
+              - combobox [ref=e126]:
+                - option "Pre-kindergarten"
+                - option "Kindergarten"
+                - option "First grade" [selected]
+                - option "Second grade"
+                - option "Third grade"
+                - option "Fourth grade"
+                - option "Fifth grade"
+                - option "Sixth grade"
+                - option "Seventh grade"
+                - option "Eighth grade"
+                - option "Ninth grade"
+                - option "Tenth grade"
+                - option "Eleventh grade"
+                - option "Twelfth grade"
+            - tablist "activity_selector.aria_label" [ref=e127]:
+              - tab "Skills" [selected] [ref=e128] [cursor=pointer]:
+                - img [ref=e129]
+                - generic [ref=e131]: Skills
+              - tab "Videos" [ref=e132] [cursor=pointer]:
+                - img [ref=e133]
+                - generic [ref=e138]: Videos
+              - tab "Games" [ref=e139] [cursor=pointer]:
+                - img [ref=e140]
+                - generic [ref=e142]: Games
+          - tabpanel "Skills" [ref=e144]:
+            - link "Use place value to compare numbers up to 100 Use place value to compare numbers up to 100 preview" [ref=e145] [cursor=pointer]:
+              - /url: https://www.ixl.com/math/grade-1/use-place-value-to-compare-numbers-up-to-100
+              - generic [ref=e146]:
+                - img [ref=e148]
+                - generic [ref=e149]: Use place value to compare numbers up to 100
+              - img "Use place value to compare numbers up to 100 preview" [ref=e151]
+            - link "Use spelling patterns to sort long and short vowel words Use spelling patterns to sort long and short vowel words preview" [ref=e152] [cursor=pointer]:
+              - /url: https://www.ixl.com/ela/grade-1/use-spelling-patterns-to-sort-long-and-short-vowel-words
+              - generic [ref=e153]:
+                - img [ref=e155]
+                - generic [ref=e156]: Use spelling patterns to sort long and short vowel words
+              - img "Use spelling patterns to sort long and short vowel words preview" [ref=e158]
+            - link "What do plants need to survive? What do plants need to survive? preview" [ref=e159] [cursor=pointer]:
+              - /url: https://www.ixl.com/science/grade-1/what-do-plants-need-to-survive
+              - generic [ref=e160]:
+                - img [ref=e162]
+                - generic [ref=e163]: What do plants need to survive?
+              - img "What do plants need to survive? preview" [ref=e165]
+            - link "Use time-order words Use time-order words preview" [ref=e166] [cursor=pointer]:
+              - /url: https://www.ixl.com/social-studies/grade-1/use-time-order-words
+              - generic [ref=e167]:
+                - img [ref=e169]
+                - generic [ref=e170]: Use time-order words
+              - img "Use time-order words preview" [ref=e172]
+        - article [ref=e173]:
+          - heading "How am I doing?" [level=3] [ref=e174]:
+            - generic [ref=e176]: How am I doing?
+          - generic [ref=e177]:
+            - generic [ref=e178]:
+              - generic [ref=e179]: In this week(Mar 11 - today)
+              - generic [ref=e180]:
+                - generic [ref=e183]:
+                  - generic [ref=e184]:
+                    - generic [ref=e185]: You've answered
+                    - generic [ref=e186]: 51questions
+                  - generic [ref=e187]:
+                    - generic [ref=e188]: "-10 questions"
+                    - generic [ref=e189]: from your weekly avg.
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - generic [ref=e195]: You've spent
+                    - generic [ref=e196]: 44minslearning
+                  - generic [ref=e197]:
+                    - generic [ref=e198]: +21 mins
+                    - generic [ref=e199]: from your weekly avg.
+                - generic [ref=e203]:
+                  - generic [ref=e204]:
+                    - generic [ref=e205]: You've made progress in
+                    - generic [ref=e206]: 4skills
+                  - generic [ref=e207]:
+                    - generic [ref=e208]: +2 skills
+                    - generic [ref=e209]: from your weekly avg.
+              - generic [ref=e210]:
+                - generic [ref=e211]: Keep up the great work!
+                - link "View your Usage Details Report" [ref=e212] [cursor=pointer]:
+                  - /url: /analytics/student-usage
+                  - generic [ref=e213]: View your Usage Details Report
+                  - img [ref=e215]
+            - article [ref=e217]:
+              - generic [ref=e218]:
+                - generic [ref=e219]:
+                  - heading "Your Awards" [level=2] [ref=e220]
+                  - generic [ref=e221]:
+                    - generic [ref=e222]:
+                      - button "Math" [disabled] [ref=e223] [cursor=pointer]
+                      - text: "|"
+                    - button "Language arts" [ref=e225] [cursor=pointer]
+                - generic [ref=e226]:
+                  - generic [ref=e227]:
+                    - generic [ref=e228]:
+                      - button "Previous slide" [ref=e229] [cursor=pointer]:
+                        - img "Previous element" [ref=e230]
+                      - generic [ref=e232]:
+                        - group "9 / 10" [ref=e233]:
+                          - button "award /assets/math/awards/icons/level-c/camouflage.gif" [ref=e234] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/camouflage.gif" [ref=e235]
+                        - group "10 / 10" [ref=e236]:
+                          - button "award /assets/math/awards/icons/level-c/insect.gif" [ref=e237] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/insect.gif" [ref=e238]
+                        - group "1 / 10" [ref=e239]:
+                          - generic [ref=e240]:
+                            - img "award /assets/math/awards/icons/level-f/scarf.gif" [ref=e241]
+                            - button "Make this my icon" [ref=e242] [cursor=pointer]
+                        - group "2 / 10" [ref=e243]:
+                          - button "award /assets/math/awards/icons/level-f/ulu.gif" [ref=e244] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-f/ulu.gif" [ref=e245]
+                        - group "3 / 10" [ref=e246]:
+                          - button "award /assets/math/awards/icons/level-f/goggles.gif" [ref=e247] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-f/goggles.gif" [ref=e248]
+                        - group "4 / 10" [ref=e249]:
+                          - button "award /assets/math/awards/icons/level-f/iceskates.gif" [ref=e250] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-f/iceskates.gif" [ref=e251]
+                        - group "5 / 10" [ref=e252]:
+                          - button "award /assets/math/awards/icons/level-c/boa-constrictor.gif" [ref=e253] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/boa-constrictor.gif" [ref=e254]
+                        - group "6 / 10" [ref=e255]:
+                          - button "award /assets/math/awards/icons/level-c/hut.gif" [ref=e256] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/hut.gif" [ref=e257]
+                        - group "7 / 10" [ref=e258]:
+                          - button "award /assets/math/awards/icons/level-c/civet.gif" [ref=e259] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/civet.gif" [ref=e260]
+                        - group "8 / 10" [ref=e261]:
+                          - button "award /assets/math/awards/icons/level-c/breadfruit.gif" [ref=e262] [cursor=pointer]:
+                            - img "award /assets/math/awards/icons/level-c/breadfruit.gif" [ref=e263]
+                      - button "Next slide" [ref=e264] [cursor=pointer]:
+                        - img "Next element" [ref=e265]
+                    - paragraph [ref=e267]: Mastered 16 skills in 4th grade
+                  - generic [ref=e268]:
+                    - generic [ref=e269]:
+                      - img "awards popper icon" [ref=e270]
+                      - text: Keep practicing to win more awards!
+                    - link "View Awards page" [ref=e271] [cursor=pointer]:
+                      - /url: /awards/math/grade-4
+                      - generic [ref=e272]: View Awards page
+                      - img [ref=e274]
+  - contentinfo [ref=e276]:
+    - generic [ref=e277]:
+      - generic [ref=e278]:
+        - link "Company" [ref=e279] [cursor=pointer]:
+          - /url: /company
+        - text: "|"
+        - link "Blog" [ref=e280] [cursor=pointer]:
+          - /url: https://blog.ixl.com
+        - text: "|"
+        - link "Help center" [ref=e281] [cursor=pointer]:
+          - /url: /help-center
+        - text: "|"
+        - link "User guides" [ref=e282] [cursor=pointer]:
+          - /url: /userguides
+        - text: "|"
+        - link "Tell us what you think" [ref=e283] [cursor=pointer]:
+          - /url: /feedback
+        - text: "|"
+        - link "Testimonials" [ref=e284] [cursor=pointer]:
+          - /url: /testimonials
+        - text: "|"
+        - link "Contact us" [ref=e285] [cursor=pointer]:
+          - /url: /contact
+        - text: "|"
+        - link "Terms of service" [ref=e286] [cursor=pointer]:
+          - /url: /termsofservice
+        - text: "|"
+        - link "Privacy policy" [ref=e287] [cursor=pointer]:
+          - /url: /privacypolicy
+      - generic [ref=e288]:
+        - link "IXL Learning" [ref=e289] [cursor=pointer]:
+          - /url: /company
+          - img "IXL Learning" [ref=e290]
+        - text: © 2026 IXL Learning. All rights reserved.

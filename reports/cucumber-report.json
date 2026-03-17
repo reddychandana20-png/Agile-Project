@@ -1,0 +1,420 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "inventory-api;create-inventory-(post)-and-verify",
+        "keyword": "Scenario",
+        "line": 4,
+        "name": "Create inventory (POST) and verify",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 1021499,
+              "error_message": "Error: API_TOKEN missing. Set it in VS Code launch.json or ADO variables.\n    at CustomWorld.initApi (C:\\Playwright_Cucumber\\src\\test\\support\\world.ts:58:13)\n    at CustomWorld.<anonymous> (C:\\Playwright_Cucumber\\src\\test\\hooks\\hooks.api.ts:5:14)"
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "Inventory API client is ready",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:11"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "I create inventory for store \"1001\" with quantity 10",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:28"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 7,
+            "name": "API status should be 201",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "response inventory should have quantity 10",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:57"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 320500
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 289499
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "inventory-api;get-inventory-(get)-validations",
+        "keyword": "Scenario Outline",
+        "line": 17,
+        "name": "Get inventory (GET) validations",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 314900,
+              "error_message": "Error: API_TOKEN missing. Set it in VS Code launch.json or ADO variables.\n    at CustomWorld.initApi (C:\\Playwright_Cucumber\\src\\test\\support\\world.ts:58:13)\n    at CustomWorld.<anonymous> (C:\\Playwright_Cucumber\\src\\test\\hooks\\hooks.api.ts:5:14)"
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "Inventory API client is ready",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:11"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I GET inventory for product \"P-12345\"",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:18"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "API status should be 200",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 231699
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 143700
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "inventory-api;get-inventory-(get)-validations",
+        "keyword": "Scenario Outline",
+        "line": 18,
+        "name": "Get inventory (GET) validations",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 295900,
+              "error_message": "Error: API_TOKEN missing. Set it in VS Code launch.json or ADO variables.\n    at CustomWorld.initApi (C:\\Playwright_Cucumber\\src\\test\\support\\world.ts:58:13)\n    at CustomWorld.<anonymous> (C:\\Playwright_Cucumber\\src\\test\\hooks\\hooks.api.ts:5:14)"
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "Inventory API client is ready",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:11"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I GET inventory for product \"INVALID-ID\"",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:18"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "API status should be 404",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 295900
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 244300
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "inventory-api;update-inventory-(put)-and-verify-quantity",
+        "keyword": "Scenario",
+        "line": 21,
+        "name": "Update inventory (PUT) and verify quantity",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "failed",
+              "duration": 354699,
+              "error_message": "Error: API_TOKEN missing. Set it in VS Code launch.json or ADO variables.\n    at CustomWorld.initApi (C:\\Playwright_Cucumber\\src\\test\\support\\world.ts:58:13)\n    at CustomWorld.<anonymous> (C:\\Playwright_Cucumber\\src\\test\\hooks\\hooks.api.ts:5:14)"
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 22,
+            "name": "Inventory API client is ready",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:11"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 23,
+            "name": "I update inventory for product \"P-12345\" to quantity 25",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:41"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 24,
+            "name": "API status should be 200",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:49"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "response inventory should have quantity 25",
+            "match": {
+              "location": "src\\test\\steps\\api\\inventory.steps.ts:57"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 207100
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 167799
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 1
+          },
+          {
+            "name": "@regression",
+            "line": 20
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "inventory-api",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Inventory API",
+    "tags": [
+      {
+        "name": "@api",
+        "line": 1
+      },
+      {
+        "name": "@smoke",
+        "line": 1
+      }
+    ],
+    "uri": "src\\test\\features\\API\\inventory.feature"
+  }
+]

@@ -1,0 +1,385 @@
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+  paths:
+    include:
+      - src/test/**
+      - package.json
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  NODE_VERSION: '18.x'
+  PLAYWRIGHT_VERSION: 'latest'
+  BASE_URL: 'https://learning-portal.local'
+  HEADLESS: 'true'
+  RETRY_FAILED_TESTS: 'true'
+
+stages:
+  # ==================== SETUP STAGE ====================
+  - stage: Setup
+    displayName: 'Setup & Install Dependencies'
+    jobs:
+      - job: SetupJob
+        displayName: 'Install Node & Dependencies'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+            displayName: 'Install Node.js $(NODE_VERSION)'
+          
+          - task: CacheBeta@1
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              path: '$(npm_config_cache)'
+            displayName: 'Cache npm packages'
+          
+          - script: npm install
+            displayName: 'Install npm dependencies'
+            continueOnError: false
+          
+          - script: npx playwright install
+            displayName: 'Install Playwright browsers'
+            continueOnError: false
+          
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: 'node_modules'
+              artifactName: 'node_modules'
+            displayName: 'Publish node_modules as artifact'
+
+  # ==================== LINT & CODE QUALITY STAGE ====================
+  - stage: CodeQuality
+    displayName: 'Code Quality & Linting'
+    dependsOn: Setup
+    condition: succeeded()
+    jobs:
+      - job: LintJob
+        displayName: 'Lint & Format Check'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm run lint || true
+            displayName: 'Run ESLint'
+            continueOnError: true
+          
+          - script: npm run type-check || true
+            displayName: 'Type check (TypeScript)'
+            continueOnError: true
+
+  # ==================== TEST EXECUTION STAGE ====================
+  - stage: TestExecution
+    displayName: 'Test Execution'
+    dependsOn: Setup
+    condition: succeeded()
+    jobs:
+      # ==================== SMOKE TESTS ====================
+      - job: SmokeTests
+        displayName: 'Smoke Tests'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm test -- --tags "@smoke" --format progress-bar
+            displayName: 'Run smoke tests'
+            env:
+              BASE_URL: $(BASE_URL)
+              HEADLESS: $(HEADLESS)
+            continueOnError: true
+          
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: 'test-results/junit.xml'
+              searchFolder: '$(System.DefaultWorkingDirectory)'
+              testRunTitle: 'Smoke Tests - $(System.JobId)'
+              publishRunAttachments: true
+            condition: always()
+            displayName: 'Publish smoke test results'
+      
+      # ==================== FUNCTIONAL TESTS ====================
+      - job: FunctionalTests
+        displayName: 'Functional Tests'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm test -- --tags "@functional and not @skip" --format progress-bar
+            displayName: 'Run functional tests'
+            env:
+              BASE_URL: $(BASE_URL)
+              HEADLESS: $(HEADLESS)
+            continueOnError: true
+          
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: 'test-results/junit.xml'
+              searchFolder: '$(System.DefaultWorkingDirectory)'
+              testRunTitle: 'Functional Tests - $(System.JobId)'
+              publishRunAttachments: true
+            condition: always()
+            displayName: 'Publish functional test results'
+      
+      # ==================== SECURITY TESTS ====================
+      - job: SecurityTests
+        displayName: 'Security Tests'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm test -- --tags "@security" --format progress-bar
+            displayName: 'Run security tests'
+            env:
+              BASE_URL: $(BASE_URL)
+              HEADLESS: $(HEADLESS)
+            continueOnError: true
+          
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: 'test-results/junit.xml'
+              searchFolder: '$(System.DefaultWorkingDirectory)'
+              testRunTitle: 'Security Tests - $(System.JobId)'
+              publishRunAttachments: true
+            condition: always()
+            displayName: 'Publish security test results'
+      
+      # ==================== CROSS-BROWSER TESTS ====================
+      - job: CrossBrowserTests
+        displayName: 'Cross-Browser Tests'
+        strategy:
+          matrix:
+            Chrome:
+              BROWSER: chrome
+            Firefox:
+              BROWSER: firefox
+            Edge:
+              BROWSER: msedge
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm test -- --tags "@cross-browser" --format progress-bar
+            displayName: 'Run cross-browser tests on $(BROWSER)'
+            env:
+              BASE_URL: $(BASE_URL)
+              HEADLESS: $(HEADLESS)
+              BROWSER: $(BROWSER)
+            continueOnError: true
+          
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: 'test-results/junit.xml'
+              searchFolder: '$(System.DefaultWorkingDirectory)'
+              testRunTitle: 'Cross-Browser Tests ($(BROWSER)) - $(System.JobId)'
+              publishRunAttachments: true
+            condition: always()
+            displayName: 'Publish $(BROWSER) test results'
+
+  # ==================== REPORTING STAGE ====================
+  - stage: Reporting
+    displayName: 'Test Reporting & Analytics'
+    dependsOn:
+      - TestExecution
+    condition: always()
+    jobs:
+      - job: ReportingJob
+        displayName: 'Generate Reports'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: |
+              npm test
+              npx playwright show-report
+            displayName: 'Generate test report'
+            continueOnError: true
+          
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: 'playwright-report'
+              artifactName: 'Playwright-Report'
+            condition: always()
+            displayName: 'Publish Playwright HTML report'
+          
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: 'test-results'
+              artifactName: 'Test-Results'
+            condition: always()
+            displayName: 'Publish test results'
+          
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: 'test-results/screenshots'
+              artifactName: 'Test-Screenshots'
+            condition: always()
+            displayName: 'Publish failure screenshots'
+
+  # ==================== CODE COVERAGE STAGE ====================
+  - stage: CodeCoverage
+    displayName: 'Code Coverage Analysis'
+    dependsOn: TestExecution
+    condition: succeeded()
+    jobs:
+      - job: CoverageJob
+        displayName: 'Analyze Code Coverage'
+        steps:
+          - checkout: self
+          
+          - task: UseNode@1
+            inputs:
+              version: $(NODE_VERSION)
+          
+          - script: npm install
+            displayName: 'Install dependencies'
+          
+          - script: npm run coverage || true
+            displayName: 'Generate coverage report'
+            continueOnError: true
+          
+          - task: PublishCodeCoverageResults@1
+            inputs:
+              codeCoverageTool: Cobertura
+              summaryFileLocation: 'coverage/cobertura-coverage.xml'
+              reportDirectory: 'coverage'
+            condition: always()
+            displayName: 'Publish code coverage'
+
+  # ==================== PUBLISH TO ADO STAGE ====================
+  - stage: PublishToADO
+    displayName: 'Publish Results to Azure DevOps'
+    dependsOn:
+      - TestExecution
+      - Reporting
+    condition: always()
+    jobs:
+      - job: PublishJob
+        displayName: 'Publish Test Results'
+        steps:
+          - checkout: self
+          
+          - task: DownloadBuildArtifacts@0
+            inputs:
+              artifactName: 'Test-Results'
+            condition: always()
+            displayName: 'Download test results'
+          
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: '$(System.ArtifactsDirectory)/Test-Results/junit.xml'
+              testRunTitle: 'Automated Login Tests - $(System.BuildNumber)'
+              publishRunAttachments: true
+              failTaskOnFailedTests: false
+            condition: always()
+            displayName: 'Publish JUnit test results'
+          
+          - task: PublishBuildArtifacts@0
+            inputs:
+              artifactName: 'BuildArtifacts'
+            condition: always()
+            displayName: 'Publish build artifacts'
+
+  # ==================== NOTIFICATION STAGE ====================
+  - stage: Notification
+    displayName: 'Notifications & Summary'
+    dependsOn:
+      - TestExecution
+    condition: always()
+    jobs:
+      - job: NotifyJob
+        displayName: 'Send Notifications'
+        steps:
+          - task: SlackNotification@0
+            inputs:
+              connection: 'Slack-QA-Notifications'
+              message: |
+                🧪 Test Execution Summary
+                Branch: $(Build.SourceBranch)
+                Build: $(Build.BuildNumber)
+                Status: $(Agent.JobStatus)
+                
+                📊 View Results: $(System.CollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)
+              webhookUrl: $(SLACK_WEBHOOK)
+            condition: always()
+            displayName: 'Send Slack notification'
+            continueOnError: true
+
+---
+
+# ==================== NOTES ====================
+# 
+# PIPELINE FEATURES:
+# ✅ Multi-stage pipeline (Setup → Quality → Tests → Reporting)
+# ✅ Parallel test execution (Smoke, Functional, Security, Cross-Browser)
+# ✅ Multiple browsers (Chrome, Firefox, Edge)
+# ✅ Test result publishing to Azure DevOps
+# ✅ HTML report generation (Playwright)
+# ✅ Code coverage analysis
+# ✅ Artifact storage (reports, screenshots)
+# ✅ Slack notifications
+# ✅ Fail-safe (continueOnError for non-critical steps)
+#
+# USAGE:
+# 1. Push this file to: azure-pipelines.yml in root
+# 2. Create new pipeline in Azure DevOps
+# 3. Configure variables (BASE_URL, etc.)
+# 4. Enable and run
+#
+# CUSTOMIZATION:
+# - Update BASE_URL for your environment
+# - Configure Slack webhook for notifications
+# - Add/remove test jobs as needed
+# - Adjust timeouts and retries
+#

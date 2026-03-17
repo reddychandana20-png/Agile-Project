@@ -1,0 +1,876 @@
+- generic [active] [ref=e1]:
+  - link "SKIP TO CONTENT" [ref=e2] [cursor=pointer]:
+    - /url: "#maincontent"
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - banner [ref=e9] [cursor=pointer]: IXL Learning
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - searchbox "Search topics, skills, and more" [ref=e14]
+          - button "Search topics, skills, and more" [ref=e16] [cursor=pointer]
+        - button [disabled] [ref=e18]
+      - generic [ref=e22]:
+        - link "Sign in" [ref=e23] [cursor=pointer]:
+          - /url: /signin
+          - img [ref=e24]
+          - generic [ref=e25]: Sign in
+        - link "Membership" [ref=e26] [cursor=pointer]:
+          - /url: /membership
+    - generic:
+      - generic:
+        - navigation "Main Navigation" [ref=e27]:
+          - list [ref=e28]:
+            - listitem [ref=e29]:
+              - link "Learning" [ref=e30] [cursor=pointer]:
+                - /url: /math
+              - navigation:
+                - list:
+                  - generic:
+                    - listitem:
+                      - generic:
+                        - link "Math":
+                          - /url: /math
+                          - generic: Math
+                      - generic:
+                        - list:
+                          - listitem:
+                            - link "Skills":
+                              - /url: /math
+                          - listitem:
+                            - link "Lessons":
+                              - /url: /math/lessons
+                          - listitem:
+                            - link "Videos":
+                              - /url: /math/videos
+                          - listitem:
+                            - link "Games":
+                              - /url: /math/games
+                        - list:
+                          - listitem:
+                            - link "Fluency Zone New!":
+                              - /url: /math/fluency-zone
+                              - text: Fluency Zone
+                              - generic: New!
+                    - listitem:
+                      - generic:
+                        - link "Language arts":
+                          - /url: /ela
+                          - generic: Language arts
+                      - generic:
+                        - list:
+                          - listitem:
+                            - link "Skills":
+                              - /url: /ela
+                          - listitem:
+                            - link "Videos":
+                              - /url: /ela/videos
+                          - listitem:
+                            - link "Games":
+                              - /url: /ela/games
+                    - listitem:
+                      - generic:
+                        - link "Science":
+                          - /url: /science
+                          - generic: Science
+                    - listitem:
+                      - generic:
+                        - link "Social studies":
+                          - /url: /social-studies
+                          - generic: Social studies
+                    - listitem:
+                      - generic:
+                        - link "Spanish":
+                          - /url: /spanish
+                          - generic: Spanish
+                  - generic:
+                    - listitem:
+                      - generic:
+                        - link "Recommendations":
+                          - /url: /recommendations
+                          - generic: Recommendations
+                      - generic:
+                        - list:
+                          - listitem:
+                            - link "Recommendations wall":
+                              - /url: /recommendations
+                  - generic:
+                    - listitem:
+                      - generic:
+                        - link "Skill plans":
+                          - /url: /skill-plans
+                          - generic: Skill plans
+                      - generic:
+                        - list:
+                          - listitem:
+                            - link "IXL plans":
+                              - /url: /skill-plans#spotlight-skill-plans
+                        - list:
+                          - listitem:
+                            - link "Florida state standards":
+                              - /url: /skill-plans#standards-skill-plans
+                        - list:
+                          - listitem:
+                            - link "Textbooks":
+                              - /url: /skill-plans#textbook-skill-plans
+                        - list:
+                          - listitem:
+                            - link "Test prep":
+                              - /url: /skill-plans#test-preparation-skill-plans
+                  - generic:
+                    - listitem:
+                      - generic:
+                        - link "Awards":
+                          - /url: /awards
+                          - generic: Awards
+                      - generic:
+                        - list:
+                          - listitem:
+                            - link "Student awards":
+                              - /url: /awards
+            - listitem [ref=e31]:
+              - link "Assessment" [ref=e32] [cursor=pointer]:
+                - /url: /diagnostic
+            - listitem [ref=e33]:
+              - link "Analytics" [ref=e34] [cursor=pointer]:
+                - /url: /analytics
+            - listitem [ref=e35]:
+              - link "Takeoff" [ref=e36] [cursor=pointer]:
+                - /url: /core-curriculum-takeoffbyixl
+                - text: Takeoff
+                - img [ref=e37]
+            - listitem [ref=e41]:
+              - link "Inspiration" [ref=e42] [cursor=pointer]:
+                - /url: /resources/welcome
+        - navigation
+  - navigation "Learning Navigation" [ref=e43]:
+    - list [ref=e45]:
+      - listitem [ref=e46]:
+        - link "Math" [ref=e47] [cursor=pointer]:
+          - /url: /math
+          - img [ref=e48]
+          - generic [ref=e51]: Math
+      - listitem [ref=e52]:
+        - link "Language arts" [ref=e53] [cursor=pointer]:
+          - /url: /ela
+          - img [ref=e54]
+          - generic [ref=e57]: Language arts
+      - listitem [ref=e58]:
+        - link "Science" [ref=e59] [cursor=pointer]:
+          - /url: /science
+          - img [ref=e60]
+          - generic [ref=e63]: Science
+      - listitem [ref=e64]:
+        - link "Social studies" [ref=e65] [cursor=pointer]:
+          - /url: /social-studies
+          - img [ref=e66]
+          - generic [ref=e69]: Social studies
+      - listitem [ref=e70]:
+        - link "Spanish" [ref=e71] [cursor=pointer]:
+          - /url: /spanish
+          - img [ref=e72]
+          - generic [ref=e75]: Spanish
+      - listitem [ref=e76]:
+        - link "Recommendations" [ref=e77] [cursor=pointer]:
+          - /url: /recommendations
+          - img [ref=e78]
+          - generic [ref=e81]: Recommendations
+      - listitem [ref=e82]:
+        - link "Skill plans" [ref=e83] [cursor=pointer]:
+          - /url: /skill-plans
+          - img [ref=e84]
+          - generic [ref=e87]: Skill plans
+        - list:
+          - listitem [ref=e88]:
+            - link "IXL plans" [ref=e89] [cursor=pointer]:
+              - /url: /skill-plans#spotlight-skill-plans
+          - listitem [ref=e90]:
+            - link "Florida state standards" [ref=e91] [cursor=pointer]:
+              - /url: /skill-plans#standards-skill-plans
+          - listitem [ref=e92]:
+            - link "Textbooks" [ref=e93] [cursor=pointer]:
+              - /url: /skill-plans#textbook-skill-plans
+          - listitem [ref=e94]:
+            - link "Test prep" [ref=e95] [cursor=pointer]:
+              - /url: /skill-plans#test-preparation-skill-plans
+      - listitem [ref=e96]:
+        - link "Awards" [ref=e97] [cursor=pointer]:
+          - /url: /awards
+          - img [ref=e98]
+          - generic [ref=e101]: Awards
+  - navigation [ref=e103]:
+    - generic [ref=e106]:
+      - generic [ref=e107]: "View by:"
+      - list [ref=e108]:
+        - listitem [ref=e109]:
+          - img [ref=e110]
+          - link "Grades" [ref=e111] [cursor=pointer]:
+            - /url: /math
+        - listitem [ref=e112]:
+          - link "Topics" [ref=e113] [cursor=pointer]:
+            - /url: /math/topics
+        - listitem [ref=e114]:
+          - link "Week by week" [ref=e115] [cursor=pointer]:
+            - /url: /math/skill-plans/ixl-weekly-boost-grade-4
+        - listitem [ref=e116]:
+          - link "Skill plans" [ref=e117] [cursor=pointer]:
+            - /url: /skill-plans?subjects=math
+  - main [ref=e118]:
+    - img [ref=e121]
+    - generic [ref=e123]:
+      - heading "IXL Math" [level=1] [ref=e124]
+      - paragraph [ref=e125]: Gain fluency and confidence in math! IXL helps students master essential skills at their own pace through fun and interactive questions, built in support, and motivating awards.
+    - generic [ref=e127]:
+      - generic [ref=e128]:
+        - heading "P" [level=4] [ref=e130]:
+          - link "P" [ref=e131] [cursor=pointer]:
+            - /url: /math/pre-k
+        - generic [ref=e132]:
+          - heading "Pre-K" [level=2] [ref=e133]:
+            - link "Pre-K" [ref=e134] [cursor=pointer]:
+              - /url: /math/pre-k
+          - paragraph [ref=e135]:
+            - text: "Includes:"
+            - link "Learn to count - up to 3" [ref=e137] [cursor=pointer]:
+              - /url: /math/pre-k/learn-to-count-up-to-3
+            - generic [ref=e138]:
+              - generic [ref=e139]: "|"
+              - link "Count out stickers - up to 5" [ref=e140] [cursor=pointer]:
+                - /url: /math/pre-k/count-out-stickers-up-to-5
+            - generic [ref=e141]:
+              - generic [ref=e142]: "|"
+              - link "Above and below" [ref=e143] [cursor=pointer]:
+                - /url: /math/pre-k/above-and-below
+            - generic [ref=e144]:
+              - generic [ref=e145]: "|"
+              - link "Classify and sort by shape" [ref=e146] [cursor=pointer]:
+                - /url: /math/pre-k/classify-and-sort-by-shape
+            - generic [ref=e147]:
+              - generic [ref=e148]: "|"
+              - link "Shape patterns" [ref=e149] [cursor=pointer]:
+                - /url: /math/pre-k/shape-patterns
+            - generic [ref=e150]:
+              - generic [ref=e151]: "|"
+              - link "Name the shape" [ref=e152] [cursor=pointer]:
+                - /url: /math/pre-k/name-the-shape
+            - generic [ref=e153]:
+              - generic [ref=e154]: "|"
+              - link "Pennies and nickels" [ref=e155] [cursor=pointer]:
+                - /url: /math/pre-k/pennies-and-nickels
+        - link "See all 170 skills" [ref=e156] [cursor=pointer]:
+          - /url: /math/pre-k
+          - generic [ref=e157]: See all 170 skills
+          - img [ref=e158]
+      - generic [ref=e160]:
+        - heading "K" [level=4] [ref=e162]:
+          - link "K" [ref=e163] [cursor=pointer]:
+            - /url: /math/kindergarten
+        - generic [ref=e164]:
+          - heading "Kindergarten" [level=2] [ref=e165]:
+            - link "Kindergarten" [ref=e166] [cursor=pointer]:
+              - /url: /math/kindergarten
+          - paragraph [ref=e167]:
+            - text: "Includes:"
+            - link "Skip-count by tens" [ref=e169] [cursor=pointer]:
+              - /url: /math/kindergarten/skip-count-by-tens
+            - generic [ref=e170]:
+              - generic [ref=e171]: "|"
+              - link "Squares" [ref=e172] [cursor=pointer]:
+                - /url: /math/kindergarten/squares
+            - generic [ref=e173]:
+              - generic [ref=e174]: "|"
+              - link "Subtract - numbers up to 10" [ref=e175] [cursor=pointer]:
+                - /url: /math/kindergarten/subtract-numbers-up-to-10
+            - generic [ref=e176]:
+              - generic [ref=e177]: "|"
+              - link "Make a number using addition - sums up to 5" [ref=e178] [cursor=pointer]:
+                - /url: /math/kindergarten/make-a-number-using-addition-sums-up-to-5
+            - generic [ref=e179]:
+              - generic [ref=e180]: "|"
+              - link "Count on the hundred chart" [ref=e181] [cursor=pointer]:
+                - /url: /math/kindergarten/count-on-the-hundred-chart
+        - link "See all 366 skills" [ref=e182] [cursor=pointer]:
+          - /url: /math/kindergarten
+          - generic [ref=e183]: See all 366 skills
+          - img [ref=e184]
+      - generic [ref=e186]:
+        - heading "1" [level=4] [ref=e188]:
+          - link "1" [ref=e189] [cursor=pointer]:
+            - /url: /math/grade-1
+        - generic [ref=e190]:
+          - heading "First grade" [level=2] [ref=e191]:
+            - link "First grade" [ref=e192] [cursor=pointer]:
+              - /url: /math/grade-1
+          - paragraph [ref=e193]:
+            - text: "Includes:"
+            - link "Place value models up to 20" [ref=e195] [cursor=pointer]:
+              - /url: /math/grade-1/place-value-models-up-to-20
+            - generic [ref=e196]:
+              - generic [ref=e197]: "|"
+              - link "Equal parts - 2 and 4 equal parts" [ref=e198] [cursor=pointer]:
+                - /url: /math/grade-1/equal-parts-2-and-4-equal-parts
+            - generic [ref=e199]:
+              - generic [ref=e200]: "|"
+              - link "Addition facts - sums up to 20" [ref=e201] [cursor=pointer]:
+                - /url: /math/grade-1/addition-facts-sums-up-to-20
+            - generic [ref=e202]:
+              - generic [ref=e203]: "|"
+              - link "Subtract multiples of ten" [ref=e204] [cursor=pointer]:
+                - /url: /math/grade-1/subtract-multiples-of-ten
+            - generic [ref=e205]:
+              - generic [ref=e206]: "|"
+              - 'link "Match analog and digital clocks: to the half hour" [ref=e207] [cursor=pointer]':
+                - /url: /math/grade-1/match-analog-and-digital-clocks
+        - link "See all 354 skills" [ref=e208] [cursor=pointer]:
+          - /url: /math/grade-1
+          - generic [ref=e209]: See all 354 skills
+          - img [ref=e210]
+      - generic [ref=e212]:
+        - heading "2" [level=4] [ref=e214]:
+          - link "2" [ref=e215] [cursor=pointer]:
+            - /url: /math/grade-2
+        - generic [ref=e216]:
+          - heading "Second grade" [level=2] [ref=e217]:
+            - link "Second grade" [ref=e218] [cursor=pointer]:
+              - /url: /math/grade-2
+          - paragraph [ref=e219]:
+            - text: "Includes:"
+            - link "Add and subtract numbers - up to 100" [ref=e221] [cursor=pointer]:
+              - /url: /math/grade-2/add-and-subtract-numbers-up-to-100
+            - generic [ref=e222]:
+              - generic [ref=e223]: "|"
+              - link "Measure using an inch ruler" [ref=e224] [cursor=pointer]:
+                - /url: /math/grade-2/measure-using-an-inch-ruler
+            - generic [ref=e225]:
+              - generic [ref=e226]: "|"
+              - link "Identify a digit up to the hundreds place" [ref=e227] [cursor=pointer]:
+                - /url: /math/grade-2/identify-a-digit-up-to-the-hundreds-place
+            - generic [ref=e228]:
+              - generic [ref=e229]: "|"
+              - link "Create line plots" [ref=e230] [cursor=pointer]:
+                - /url: /math/grade-2/create-line-plots
+            - generic [ref=e231]:
+              - generic [ref=e232]: "|"
+              - link "Number lines - up to 100" [ref=e233] [cursor=pointer]:
+                - /url: /math/grade-2/number-lines-up-to-100
+        - link "See all 347 skills" [ref=e234] [cursor=pointer]:
+          - /url: /math/grade-2
+          - generic [ref=e235]: See all 347 skills
+          - img [ref=e236]
+      - generic [ref=e238]:
+        - heading "3" [level=4] [ref=e240]:
+          - link "3" [ref=e241] [cursor=pointer]:
+            - /url: /math/grade-3
+        - generic [ref=e242]:
+          - heading "Third grade" [level=2] [ref=e243]:
+            - link "Third grade" [ref=e244] [cursor=pointer]:
+              - /url: /math/grade-3
+          - paragraph [ref=e245]:
+            - text: "Includes:"
+            - link "Multiplication facts up to 10" [ref=e247] [cursor=pointer]:
+              - /url: /math/grade-3/multiplication-facts-up-to-10
+            - generic [ref=e248]:
+              - generic [ref=e249]: "|"
+              - link "Divide by counting equal groups" [ref=e250] [cursor=pointer]:
+                - /url: /math/grade-3/divide-by-counting-equal-groups
+            - generic [ref=e251]:
+              - generic [ref=e252]: "|"
+              - 'link "Show fractions: fraction bars" [ref=e253] [cursor=pointer]':
+                - /url: /math/grade-3/show-fractions-fraction-bars
+            - generic [ref=e254]:
+              - generic [ref=e255]: "|"
+              - link "Create rectangles with a given area" [ref=e256] [cursor=pointer]:
+                - /url: /math/grade-3/create-rectangles-with-a-given-area
+        - link "See all 410 skills" [ref=e257] [cursor=pointer]:
+          - /url: /math/grade-3
+          - generic [ref=e258]: See all 410 skills
+          - img [ref=e259]
+      - generic [ref=e261]:
+        - heading "4" [level=4] [ref=e263]:
+          - link "4" [ref=e264] [cursor=pointer]:
+            - /url: /math/grade-4
+        - generic [ref=e265]:
+          - heading "Fourth grade" [level=2] [ref=e266]:
+            - link "Fourth grade" [ref=e267] [cursor=pointer]:
+              - /url: /math/grade-4
+          - paragraph [ref=e268]:
+            - text: "Includes:"
+            - link "Model decimals and fractions" [ref=e270] [cursor=pointer]:
+              - /url: /math/grade-4/model-decimals-and-fractions
+            - generic [ref=e271]:
+              - generic [ref=e272]: "|"
+              - link "Classify triangles" [ref=e273] [cursor=pointer]:
+                - /url: /math/grade-4/classify-triangles
+            - generic [ref=e274]:
+              - generic [ref=e275]: "|"
+              - link "Multiply a 2-digit number by a 2-digit number" [ref=e276] [cursor=pointer]:
+                - /url: /math/grade-4/multiply-a-2-digit-number-by-a-2-digit-number
+            - generic [ref=e277]:
+              - generic [ref=e278]: "|"
+              - link "Multi-step word problems" [ref=e279] [cursor=pointer]:
+                - /url: /math/grade-4/multi-step-word-problems
+            - generic [ref=e280]:
+              - generic [ref=e281]: "|"
+              - link "Decompose fractions into unit fractions using models" [ref=e282] [cursor=pointer]:
+                - /url: /math/grade-4/decompose-fractions-into-unit-fractions-using-models
+        - link "See all 397 skills" [ref=e283] [cursor=pointer]:
+          - /url: /math/grade-4
+          - generic [ref=e284]: See all 397 skills
+          - img [ref=e285]
+      - generic [ref=e287]:
+        - heading "5" [level=4] [ref=e289]:
+          - link "5" [ref=e290] [cursor=pointer]:
+            - /url: /math/grade-5
+        - generic [ref=e291]:
+          - heading "Fifth grade" [level=2] [ref=e292]:
+            - link "Fifth grade" [ref=e293] [cursor=pointer]:
+              - /url: /math/grade-5
+          - paragraph [ref=e294]:
+            - text: "Includes:"
+            - link "Graph points on a coordinate plane" [ref=e296] [cursor=pointer]:
+              - /url: /math/grade-5/graph-points-on-a-coordinate-plane
+            - generic [ref=e297]:
+              - generic [ref=e298]: "|"
+              - link "Add fractions with unlike denominators" [ref=e299] [cursor=pointer]:
+                - /url: /math/grade-5/add-fractions-with-unlike-denominators
+            - generic [ref=e300]:
+              - generic [ref=e301]: "|"
+              - link "Evaluate numerical expressions" [ref=e302] [cursor=pointer]:
+                - /url: /math/grade-5/evaluate-numerical-expressions
+            - generic [ref=e303]:
+              - generic [ref=e304]: "|"
+              - link "Volume of rectangular prisms made of unit cubes" [ref=e305] [cursor=pointer]:
+                - /url: /math/grade-5/volume-of-rectangular-prisms-made-of-unit-cubes
+        - link "See all 391 skills" [ref=e306] [cursor=pointer]:
+          - /url: /math/grade-5
+          - generic [ref=e307]: See all 391 skills
+          - img [ref=e308]
+      - generic [ref=e310]:
+        - heading "6" [level=4] [ref=e312]:
+          - link "6" [ref=e313] [cursor=pointer]:
+            - /url: /math/grade-6
+        - generic [ref=e314]:
+          - heading "Sixth grade" [level=2] [ref=e315]:
+            - link "Sixth grade" [ref=e316] [cursor=pointer]:
+              - /url: /math/grade-6
+          - paragraph [ref=e317]:
+            - text: "Includes:"
+            - link "Graph inequalities on number lines" [ref=e319] [cursor=pointer]:
+              - /url: /math/grade-6/graph-inequalities-on-number-lines
+            - generic [ref=e320]:
+              - generic [ref=e321]: "|"
+              - link "Understanding integers" [ref=e322] [cursor=pointer]:
+                - /url: /math/grade-6/understanding-integers
+            - generic [ref=e323]:
+              - generic [ref=e324]: "|"
+              - 'link "Ratios and rates: word problems" [ref=e325] [cursor=pointer]':
+                - /url: /math/grade-6/ratios-and-rates-word-problems
+            - generic [ref=e326]:
+              - generic [ref=e327]: "|"
+              - link "Graph triangles and quadrilaterals" [ref=e328] [cursor=pointer]:
+                - /url: /math/grade-6/graph-triangles-and-quadrilaterals
+            - generic [ref=e329]:
+              - generic [ref=e330]: "|"
+              - link "Identify equivalent expressions II" [ref=e331] [cursor=pointer]:
+                - /url: /math/grade-6/identify-equivalent-expressions-ii
+        - link "See all 386 skills" [ref=e332] [cursor=pointer]:
+          - /url: /math/grade-6
+          - generic [ref=e333]: See all 386 skills
+          - img [ref=e334]
+      - generic [ref=e336]:
+        - heading "7" [level=4] [ref=e338]:
+          - link "7" [ref=e339] [cursor=pointer]:
+            - /url: /math/grade-7
+        - generic [ref=e340]:
+          - heading "Seventh grade" [level=2] [ref=e341]:
+            - link "Seventh grade" [ref=e342] [cursor=pointer]:
+              - /url: /math/grade-7
+          - paragraph [ref=e343]:
+            - text: "Includes:"
+            - link "Multi-step problems with percents" [ref=e345] [cursor=pointer]:
+              - /url: /math/grade-7/multi-step-problems-with-percents
+            - generic [ref=e346]:
+              - generic [ref=e347]: "|"
+              - link "Graph solutions to two-step inequalities" [ref=e348] [cursor=pointer]:
+                - /url: /math/grade-7/graph-solutions-to-two-step-inequalities
+            - generic [ref=e349]:
+              - generic [ref=e350]: "|"
+              - link "Add and subtract integers" [ref=e351] [cursor=pointer]:
+                - /url: /math/grade-7/add-and-subtract-integers
+            - generic [ref=e352]:
+              - generic [ref=e353]: "|"
+              - link "Probability of simple events" [ref=e354] [cursor=pointer]:
+                - /url: /math/grade-7/probability-of-simple-events
+            - generic [ref=e355]:
+              - generic [ref=e356]: "|"
+              - link "Interpret graphs of proportional relationships" [ref=e357] [cursor=pointer]:
+                - /url: /math/grade-7/interpret-graphs-of-proportional-relationships
+        - link "See all 362 skills" [ref=e358] [cursor=pointer]:
+          - /url: /math/grade-7
+          - generic [ref=e359]: See all 362 skills
+          - img [ref=e360]
+      - generic [ref=e362]:
+        - heading "8" [level=4] [ref=e364]:
+          - link "8" [ref=e365] [cursor=pointer]:
+            - /url: /math/grade-8
+        - generic [ref=e366]:
+          - heading "Eighth grade" [level=2] [ref=e367]:
+            - link "Eighth grade" [ref=e368] [cursor=pointer]:
+              - /url: /math/grade-8
+          - paragraph [ref=e369]:
+            - text: "Includes:"
+            - link "Graph a line from an equation in slope-intercept form" [ref=e371] [cursor=pointer]:
+              - /url: /math/grade-8/graph-a-line-from-an-equation-in-slope-intercept-form
+            - generic [ref=e372]:
+              - generic [ref=e373]: "|"
+              - 'link "Pythagorean theorem: find the length of the hypotenuse" [ref=e374] [cursor=pointer]':
+                - /url: /math/grade-8/pythagorean-theorem-find-the-length-of-the-hypotenuse
+            - generic [ref=e375]:
+              - generic [ref=e376]: "|"
+              - 'link "Reflections: graph the image" [ref=e377] [cursor=pointer]':
+                - /url: /math/grade-8/reflections-graph-the-image
+            - generic [ref=e378]:
+              - generic [ref=e379]: "|"
+              - link "Identify trends with scatter plots" [ref=e380] [cursor=pointer]:
+                - /url: /math/grade-8/identify-trends-with-scatter-plots
+        - link "See all 367 skills" [ref=e381] [cursor=pointer]:
+          - /url: /math/grade-8
+          - generic [ref=e382]: See all 367 skills
+          - img [ref=e383]
+      - generic [ref=e385]:
+        - heading "A1" [level=4] [ref=e387]:
+          - link "A1" [ref=e388] [cursor=pointer]:
+            - /url: /math/algebra-1
+        - generic [ref=e389]:
+          - heading "Algebra 1" [level=2] [ref=e390]:
+            - link "Algebra 1" [ref=e391] [cursor=pointer]:
+              - /url: /math/algebra-1
+          - paragraph [ref=e392]:
+            - text: "Includes:"
+            - link "Solve a system of equations by graphing" [ref=e394] [cursor=pointer]:
+              - /url: /math/algebra-1/solve-a-system-of-equations-by-graphing
+            - generic [ref=e395]:
+              - generic [ref=e396]: "|"
+              - 'link "Solve linear equations: complete the solution" [ref=e397] [cursor=pointer]':
+                - /url: /math/algebra-1/solve-linear-equations-complete-the-solution
+            - generic [ref=e398]:
+              - generic [ref=e399]: "|"
+              - link "Graph a two-variable linear inequality" [ref=e400] [cursor=pointer]:
+                - /url: /math/algebra-1/graph-a-two-variable-linear-inequality
+            - generic [ref=e401]:
+              - generic [ref=e402]: "|"
+              - link "Match quadratic functions and graphs" [ref=e403] [cursor=pointer]:
+                - /url: /math/algebra-1/match-quadratic-functions-and-graphs
+        - link "See all 378 skills" [ref=e404] [cursor=pointer]:
+          - /url: /math/algebra-1
+          - generic [ref=e405]: See all 378 skills
+          - img [ref=e406]
+      - generic [ref=e408]:
+        - heading "G" [level=4] [ref=e410]:
+          - link "G" [ref=e411] [cursor=pointer]:
+            - /url: /math/geometry
+        - generic [ref=e412]:
+          - heading "Geometry" [level=2] [ref=e413]:
+            - link "Geometry" [ref=e414] [cursor=pointer]:
+              - /url: /math/geometry
+          - paragraph [ref=e415]:
+            - text: "Includes:"
+            - link "Prove similarity statements" [ref=e417] [cursor=pointer]:
+              - /url: /math/geometry/prove-similarity-statements
+            - generic [ref=e418]:
+              - generic [ref=e419]: "|"
+              - link "Construct a perpendicular line" [ref=e420] [cursor=pointer]:
+                - /url: /math/geometry/construct-a-perpendicular-line
+            - generic [ref=e421]:
+              - generic [ref=e422]: "|"
+              - link "SSS, SAS, ASA, and AAS Theorems" [ref=e423] [cursor=pointer]:
+                - /url: /math/geometry/sss-sas-asa-and-aas-theorems
+            - generic [ref=e424]:
+              - generic [ref=e425]: "|"
+              - 'link "Checkpoint: Definitions of geometric objects" [ref=e426] [cursor=pointer]':
+                - /url: /math/geometry/checkpoint-definitions-of-geometric-objects
+            - generic [ref=e427]:
+              - generic [ref=e428]: "|"
+              - link "Special right triangles" [ref=e429] [cursor=pointer]:
+                - /url: /math/geometry/special-right-triangles
+        - link "See all 302 skills" [ref=e430] [cursor=pointer]:
+          - /url: /math/geometry
+          - generic [ref=e431]: See all 302 skills
+          - img [ref=e432]
+      - generic [ref=e434]:
+        - heading "A2" [level=4] [ref=e436]:
+          - link "A2" [ref=e437] [cursor=pointer]:
+            - /url: /math/algebra-2
+        - generic [ref=e438]:
+          - heading "Algebra 2" [level=2] [ref=e439]:
+            - link "Algebra 2" [ref=e440] [cursor=pointer]:
+              - /url: /math/algebra-2
+          - paragraph [ref=e441]:
+            - text: "Includes:"
+            - link "Match polynomials and graphs" [ref=e443] [cursor=pointer]:
+              - /url: /math/algebra-2/match-polynomials-and-graphs
+            - generic [ref=e444]:
+              - generic [ref=e445]: "|"
+              - link "Graph sine and cosine functions" [ref=e446] [cursor=pointer]:
+                - /url: /math/algebra-2/graph-sine-and-cosine-functions
+            - generic [ref=e447]:
+              - generic [ref=e448]: "|"
+              - link "Transformations of functions" [ref=e449] [cursor=pointer]:
+                - /url: /math/algebra-2/transformations-of-functions
+            - generic [ref=e450]:
+              - generic [ref=e451]: "|"
+              - link "Graph a discrete probability distribution" [ref=e452] [cursor=pointer]:
+                - /url: /math/algebra-2/graph-a-discrete-probability-distribution
+            - generic [ref=e453]:
+              - generic [ref=e454]: "|"
+              - link "Find the foci of an ellipse" [ref=e455] [cursor=pointer]:
+                - /url: /math/algebra-2/find-the-foci-of-an-ellipse
+        - link "See all 381 skills" [ref=e456] [cursor=pointer]:
+          - /url: /math/algebra-2
+          - generic [ref=e457]: See all 381 skills
+          - img [ref=e458]
+      - generic [ref=e460]:
+        - heading "PC" [level=4] [ref=e462]:
+          - link "PC" [ref=e463] [cursor=pointer]:
+            - /url: /math/precalculus
+        - generic [ref=e464]:
+          - heading "Precalculus" [level=2] [ref=e465]:
+            - link "Precalculus" [ref=e466] [cursor=pointer]:
+              - /url: /math/precalculus
+          - paragraph [ref=e467]:
+            - text: "Includes:"
+            - link "Solve matrix equations using inverses" [ref=e469] [cursor=pointer]:
+              - /url: /math/precalculus/solve-matrix-equations-using-inverses
+            - generic [ref=e470]:
+              - generic [ref=e471]: "|"
+              - link "Absolute values of complex numbers" [ref=e472] [cursor=pointer]:
+                - /url: /math/precalculus/absolute-values-of-complex-numbers
+            - generic [ref=e473]:
+              - generic [ref=e474]: "|"
+              - link "Add vectors" [ref=e475] [cursor=pointer]:
+                - /url: /math/precalculus/add-vectors
+            - generic [ref=e476]:
+              - generic [ref=e477]: "|"
+              - link "Radians and arc length" [ref=e478] [cursor=pointer]:
+                - /url: /math/precalculus/radians-and-arc-length
+            - generic [ref=e479]:
+              - generic [ref=e480]: "|"
+              - link "Find probabilities using the normal distribution I" [ref=e481] [cursor=pointer]:
+                - /url: /math/precalculus/find-probabilities-using-the-normal-distribution
+        - link "See all 306 skills" [ref=e482] [cursor=pointer]:
+          - /url: /math/precalculus
+          - generic [ref=e483]: See all 306 skills
+          - img [ref=e484]
+      - generic [ref=e486]:
+        - heading "C" [level=4] [ref=e488]:
+          - link "C" [ref=e489] [cursor=pointer]:
+            - /url: /math/calculus
+        - generic [ref=e490]:
+          - heading "Calculus" [level=2] [ref=e491]:
+            - link "Calculus" [ref=e492] [cursor=pointer]:
+              - /url: /math/calculus
+          - paragraph [ref=e493]:
+            - text: "Includes:"
+            - link "Determine if a limit exists" [ref=e495] [cursor=pointer]:
+              - /url: /math/calculus/determine-if-a-limit-exists
+            - generic [ref=e496]:
+              - generic [ref=e497]: "|"
+              - link "Make a piecewise function continuous" [ref=e498] [cursor=pointer]:
+                - /url: /math/calculus/make-a-piecewise-function-continuous
+            - generic [ref=e499]:
+              - generic [ref=e500]: "|"
+              - link "Find tangent lines using implicit differentiation" [ref=e501] [cursor=pointer]:
+                - /url: /math/calculus/find-tangent-lines-using-implicit-differentiation
+            - generic [ref=e502]:
+              - generic [ref=e503]: "|"
+              - link "Velocity as a rate of change" [ref=e504] [cursor=pointer]:
+                - /url: /math/calculus/velocity-as-a-rate-of-change
+            - generic [ref=e505]:
+              - generic [ref=e506]: "|"
+              - link "Intermediate Value Theorem" [ref=e507] [cursor=pointer]:
+                - /url: /math/calculus/intermediate-value-theorem
+        - link "See all 103 skills" [ref=e508] [cursor=pointer]:
+          - /url: /math/calculus
+          - generic [ref=e509]: See all 103 skills
+          - img [ref=e510]
+      - generic [ref=e512]:
+        - heading "I1" [level=4] [ref=e514]:
+          - link "I1" [ref=e515] [cursor=pointer]:
+            - /url: /math/skill-plans/ixl-weekly-boost-mathematics-1
+        - generic [ref=e516]:
+          - heading "Integrated 1" [level=2] [ref=e517]:
+            - link "Integrated 1" [ref=e518] [cursor=pointer]:
+              - /url: /math/skill-plans/ixl-weekly-boost-mathematics-1
+          - paragraph [ref=e519]:
+            - text: "Includes:"
+            - 'link "Solve linear equations: complete the solution" [ref=e521] [cursor=pointer]':
+              - /url: /math/algebra-1/solve-linear-equations-complete-the-solution
+            - generic [ref=e522]:
+              - generic [ref=e523]: "|"
+              - link "Solve a system of equations by graphing" [ref=e524] [cursor=pointer]:
+                - /url: /math/algebra-1/solve-a-system-of-equations-by-graphing
+            - generic [ref=e525]:
+              - generic [ref=e526]: "|"
+              - 'link "Checkpoint: Compare data sets" [ref=e527] [cursor=pointer]':
+                - /url: /math/algebra-1/checkpoint-compare-data-sets
+            - generic [ref=e528]:
+              - generic [ref=e529]: "|"
+              - link "Construct a perpendicular line" [ref=e530] [cursor=pointer]:
+                - /url: /math/geometry/construct-a-perpendicular-line
+        - link "See all 192 skills" [ref=e531] [cursor=pointer]:
+          - /url: /math/skill-plans/ixl-weekly-boost-mathematics-1
+          - generic [ref=e532]: See all 192 skills
+          - img [ref=e533]
+      - generic [ref=e535]:
+        - heading "I2" [level=4] [ref=e537]:
+          - link "I2" [ref=e538] [cursor=pointer]:
+            - /url: /math/skill-plans/ixl-weekly-boost-mathematics-2
+        - generic [ref=e539]:
+          - heading "Integrated 2" [level=2] [ref=e540]:
+            - link "Integrated 2" [ref=e541] [cursor=pointer]:
+              - /url: /math/skill-plans/ixl-weekly-boost-mathematics-2
+          - paragraph [ref=e542]:
+            - text: "Includes:"
+            - link "Match quadratic functions and graphs" [ref=e544] [cursor=pointer]:
+              - /url: /math/algebra-1/match-quadratic-functions-and-graphs
+            - generic [ref=e545]:
+              - generic [ref=e546]: "|"
+              - link "Transformations of functions" [ref=e547] [cursor=pointer]:
+                - /url: /math/algebra-1/transformations-of-functions
+            - generic [ref=e548]:
+              - generic [ref=e549]: "|"
+              - 'link "Checkpoint: Probabilities of compound events" [ref=e550] [cursor=pointer]':
+                - /url: /math/geometry/checkpoint-probabilities-of-compound-events
+            - generic [ref=e551]:
+              - generic [ref=e552]: "|"
+              - link "SSS, SAS, ASA, and AAS Theorems" [ref=e553] [cursor=pointer]:
+                - /url: /math/geometry/sss-sas-asa-and-aas-theorems
+        - link "See all 235 skills" [ref=e554] [cursor=pointer]:
+          - /url: /math/skill-plans/ixl-weekly-boost-mathematics-2
+          - generic [ref=e555]: See all 235 skills
+          - img [ref=e556]
+      - generic [ref=e558]:
+        - heading "I3" [level=4] [ref=e560]:
+          - link "I3" [ref=e561] [cursor=pointer]:
+            - /url: /math/skill-plans/ixl-weekly-boost-mathematics-3
+        - generic [ref=e562]:
+          - heading "Integrated 3" [level=2] [ref=e563]:
+            - link "Integrated 3" [ref=e564] [cursor=pointer]:
+              - /url: /math/skill-plans/ixl-weekly-boost-mathematics-3
+          - paragraph [ref=e565]:
+            - text: "Includes:"
+            - link "Match polynomials and graphs" [ref=e567] [cursor=pointer]:
+              - /url: /math/algebra-2/match-polynomials-and-graphs
+            - generic [ref=e568]:
+              - generic [ref=e569]: "|"
+              - link "Find the radius or diameter of a circle" [ref=e570] [cursor=pointer]:
+                - /url: /math/algebra-2/find-the-radius-or-diameter-of-a-circle
+            - generic [ref=e571]:
+              - generic [ref=e572]: "|"
+              - link "Solve a right triangle" [ref=e573] [cursor=pointer]:
+                - /url: /math/algebra-2/solve-a-right-triangle
+            - generic [ref=e574]:
+              - generic [ref=e575]: "|"
+              - link "Graph sine and cosine functions" [ref=e576] [cursor=pointer]:
+                - /url: /math/algebra-2/graph-sine-and-cosine-functions
+            - generic [ref=e577]:
+              - generic [ref=e578]: "|"
+              - link "Graph a discrete probability distribution" [ref=e579] [cursor=pointer]:
+                - /url: /math/algebra-2/graph-a-discrete-probability-distribution
+        - link "See all 206 skills" [ref=e580] [cursor=pointer]:
+          - /url: /math/skill-plans/ixl-weekly-boost-mathematics-3
+          - generic [ref=e581]: See all 206 skills
+          - img [ref=e582]
+    - generic [ref=e586]:
+      - generic [ref=e587]: See our other offerings
+      - generic [ref=e588]:
+        - link "Math videos IXL's video tutorials are engaging, expert-led videos that complement our adaptive math skills" [ref=e589] [cursor=pointer]:
+          - /url: /math/videos
+          - generic [ref=e591]:
+            - paragraph [ref=e593]: Math videos
+            - paragraph [ref=e594]: IXL's video tutorials are engaging, expert-led videos that complement our adaptive math skills
+        - link "Math games Within each IXL game, students level up their knowledge in concepts that are fundamental to early learning" [ref=e598] [cursor=pointer]:
+          - /url: /math/games
+          - generic [ref=e600]:
+            - paragraph [ref=e602]: Math games
+            - paragraph [ref=e603]: Within each IXL game, students level up their knowledge in concepts that are fundamental to early learning
+        - link "Math lessons IXL lessons help students independently brush up on important topics" [ref=e607] [cursor=pointer]:
+          - /url: /math/lessons
+          - generic [ref=e609]:
+            - paragraph [ref=e611]: Math lessons
+            - paragraph [ref=e612]: IXL lessons help students independently brush up on important topics
+    - img [ref=e617]
+  - contentinfo [ref=e618]:
+    - generic [ref=e619]:
+      - generic [ref=e620]:
+        - link "Company" [ref=e621] [cursor=pointer]:
+          - /url: /company
+        - text: "|"
+        - link "Membership" [ref=e622] [cursor=pointer]:
+          - /url: /membership
+        - text: "|"
+        - link "Blog" [ref=e623] [cursor=pointer]:
+          - /url: https://blog.ixl.com
+        - text: "|"
+        - link "Help center" [ref=e624] [cursor=pointer]:
+          - /url: /help-center
+        - text: "|"
+        - link "User guides" [ref=e625] [cursor=pointer]:
+          - /url: /userguides
+        - text: "|"
+        - link "Tell us what you think" [ref=e626] [cursor=pointer]:
+          - /url: /feedback
+        - text: "|"
+        - link "Testimonials" [ref=e627] [cursor=pointer]:
+          - /url: /testimonials
+        - text: "|"
+        - link "Careers" [ref=e628] [cursor=pointer]:
+          - /url: /company/careers
+        - text: "|"
+        - link "Contact us" [ref=e629] [cursor=pointer]:
+          - /url: /contact
+        - text: "|"
+        - link "Terms of service" [ref=e630] [cursor=pointer]:
+          - /url: /termsofservice
+        - text: "|"
+        - link "Privacy policy" [ref=e631] [cursor=pointer]:
+          - /url: /privacypolicy
+      - generic [ref=e632]:
+        - link "IXL Learning" [ref=e633] [cursor=pointer]:
+          - /url: /company
+          - img "IXL Learning" [ref=e634]
+        - text: © 2026 IXL Learning. All rights reserved.
+        - generic [ref=e635]:
+          - text: Follow us
+          - link "Facebook" [ref=e636] [cursor=pointer]:
+            - /url: https://www.facebook.com/IXL
+            - img "Facebook" [ref=e637]
+          - link "X" [ref=e638] [cursor=pointer]:
+            - /url: https://x.com/IXLLearning
+            - img "X" [ref=e639]
+          - link "Pinterest" [ref=e640] [cursor=pointer]:
+            - /url: https://www.pinterest.com/IXL/
+            - img "Pinterest" [ref=e641]
+          - link "Instagram" [ref=e642] [cursor=pointer]:
+            - /url: https://www.instagram.com/ixl/
+            - img "Instagram" [ref=e643]
+          - link "Youtube" [ref=e644] [cursor=pointer]:
+            - /url: https://www.youtube.com/ixl/
+            - img "Youtube" [ref=e645]
+          - link "LinkedIn" [ref=e646] [cursor=pointer]:
+            - /url: "https://www.linkedin.com/company/ixl-learning "
+            - img "LinkedIn" [ref=e647]
+  - dialog [ref=e649]:
+    - generic [ref=e653]:
+      - heading "First time here?" [level=1] [ref=e655]
+      - generic [ref=e656]:
+        - generic [ref=e657]:
+          - strong [ref=e658]: 1 in 4 students
+          - text: uses
+          - strong [ref=e659]: IXL
+          - text: for academic
+          - strong [ref=e660]: help and enrichment.
+        - generic [ref=e663]: Pre-K through 12th grade
+        - generic [ref=e665]:
+          - link "Sign up now" [ref=e666] [cursor=pointer]:
+            - /url: /membership
+          - button "Close" [ref=e667] [cursor=pointer]: Keep exploring
